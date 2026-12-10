@@ -1,0 +1,160 @@
+﻿<Window x:Class="Conditory.CreateSupplyWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Оформление поставки" 
+        Height="600" Width="750"
+        WindowStartupLocation="CenterScreen"
+        Background="White"
+        ResizeMode="NoResize"
+        WindowStyle="SingleBorderWindow">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="ОФОРМЛЕНИЕ ПОСТАВКИ" FontSize="18" FontWeight="Bold" 
+                   Foreground="#A68B8B" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+
+        <Border Grid.Row="1" Background="#F9F7F4" BorderBrush="#E0E0E0" BorderThickness="1" 
+                Padding="10" Margin="0,0,0,8" CornerRadius="6">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="90"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="Поставщик:" FontSize="13" FontWeight="SemiBold" 
+                           Foreground="#666666" VerticalAlignment="Center"/>
+                <TextBox x:Name="SupplierBox" Grid.Column="1" BorderThickness="1" 
+                         BorderBrush="#D1D1D1" Background="White" Padding="6,5" Height="30"/>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2" Background="#F9F7F4" BorderBrush="#E0E0E0" BorderThickness="1" 
+                Padding="10" Margin="0,0,0,8" CornerRadius="6">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="90"/>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="130"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Text="Дата:" FontSize="13" FontWeight="SemiBold" 
+                           Foreground="#666666" VerticalAlignment="Center"/>
+                <DatePicker x:Name="DatePicker" Grid.Column="1" BorderThickness="1" 
+                            BorderBrush="#D1D1D1" Background="White" Height="30" Width="140"
+                            SelectedDate="2026-05-10"/>
+
+                <TextBlock Grid.Column="2" Text="Статус:" FontSize="13" FontWeight="SemiBold" 
+                           Foreground="#666666" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                <ComboBox x:Name="StatusCombo" Grid.Column="3" BorderThickness="1" 
+                          BorderBrush="#D1D1D1" Background="White" Padding="5" Height="30">
+                    <ComboBoxItem Content="Новая" IsSelected="True"/>
+                    <ComboBoxItem Content="В пути"/>
+                    <ComboBoxItem Content="Доставлена"/>
+                    <ComboBoxItem Content="Завершена"/>
+                </ComboBox>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="3" Background="#F9F7F4" BorderBrush="#E0E0E0" BorderThickness="1" 
+                Padding="10" Margin="0,0,0,8" CornerRadius="6">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="Ингредиенты к оприходованию:" FontSize="13" 
+                           FontWeight="SemiBold" Foreground="#000000" Margin="0,0,0,8"/>
+
+                <Border Grid.Row="1" Background="#FFFFFF" BorderBrush="#D1D1D1" BorderThickness="1" 
+                        Padding="8" Margin="0,0,0,8" CornerRadius="4">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="60"/>
+                            <ColumnDefinition Width="60"/>
+                            <ColumnDefinition Width="70"/>
+                            <ColumnDefinition Width="65"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Grid Grid.Column="0" Margin="0,0,5,0">
+                            <TextBox x:Name="IngredientNameBox" BorderThickness="1" BorderBrush="#D1D1D1" 
+                                     Background="White" Padding="5" Height="30" TextChanged="IngredientNameBox_TextChanged"/>
+                            <TextBlock x:Name="IngredientHint" Text="Название ингредиента" IsHitTestVisible="False" 
+                                       VerticalAlignment="Center" Margin="8,0,0,0" Foreground="#888888" FontSize="12"/>
+                        </Grid>
+
+                        <TextBox x:Name="QuantityBox" Grid.Column="1" BorderThickness="1" BorderBrush="#D1D1D1" 
+                                 Background="White" Padding="5" Text="1" TextAlignment="Center" Height="30" Margin="0,0,5,0"/>
+
+                        <ComboBox x:Name="UnitCombo" Grid.Column="2" BorderThickness="1" BorderBrush="#D1D1D1" 
+                                  Background="White" Height="30" Margin="0,0,5,0" SelectedIndex="0">
+                            <ComboBoxItem Content="кг"/>
+                            <ComboBoxItem Content="г"/>
+                            <ComboBoxItem Content="л"/>
+                            <ComboBoxItem Content="шт"/>
+                        </ComboBox>
+
+                        <TextBox x:Name="UnitPriceBox" Grid.Column="3" BorderThickness="1" BorderBrush="#D1D1D1" 
+                                 Background="White" Padding="5" Text="0" TextAlignment="Center" Height="30" Margin="0,0,5,0"
+                                 TextChanged="UnitPriceBox_TextChanged"/>
+
+                        <Button x:Name="AddIngredientBtn" Grid.Column="4" Content="Добавить" 
+                                Background="#A68B8B" Foreground="White" FontWeight="SemiBold"
+                                BorderThickness="0" Padding="8,5" Height="30" Click="AddIngredient_Click"/>
+                    </Grid>
+                </Border>
+
+                <DataGrid x:Name="IngredientsGrid" Grid.Row="2" AutoGenerateColumns="False" 
+                          HeadersVisibility="Column" BorderThickness="1" BorderBrush="#E0E0E0" 
+                          Background="White" CanUserAddRows="False" CanUserDeleteRows="True" 
+                          Height="150" Margin="0,0,0,0" FontSize="12">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Ингредиент" Binding="{Binding Name}" Width="180" IsReadOnly="True"/>
+                        <DataGridTextColumn Header="Ед." Binding="{Binding Unit}" Width="50" IsReadOnly="True"/>
+                        <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity}" Width="70"/>
+                        <DataGridTextColumn Header="Цена" Binding="{Binding Price}" Width="80"/>
+                        <DataGridTextColumn Header="Итого" Binding="{Binding Total}" Width="90" IsReadOnly="True"/>
+                        <DataGridTemplateColumn Header="Удал" Width="45">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Content="✕" Background="#E9E2E2" Foreground="Red" 
+                                            BorderThickness="0" Width="25" Height="22" FontSize="10"
+                                            Click="RemoveIngredient_Click" Tag="{Binding}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="4" Background="#F9F7F4" BorderBrush="#E0E0E0" BorderThickness="1" 
+                Padding="10" Margin="0,0,0,15" CornerRadius="6">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                <TextBlock Text="Общая сумма поставки:" FontSize="14" FontWeight="SemiBold" 
+                           Foreground="#666666" VerticalAlignment="Center"/>
+                <TextBlock x:Name="TotalAmountText" Text="0.00 ₽" FontSize="16" FontWeight="Bold" 
+                           Foreground="#A68B8B" VerticalAlignment="Center" Margin="10,0,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,5,0,0">
+            <Button Content="Оформить поставку" Background="#A68B8B" Foreground="White" 
+                    FontWeight="SemiBold" BorderThickness="0" Padding="20,8" Height="35" 
+                    Width="160" Margin="0,0,10,0" Click="CreateSupply_Click"/>
+            <Button Content="Отмена" Background="#E9E2E2" Foreground="#666666" 
+                    FontWeight="SemiBold" BorderThickness="0" Padding="20,8" Height="35" 
+                    Width="160" Click="Cancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

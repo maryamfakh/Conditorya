@@ -1,0 +1,146 @@
+﻿<Window x:Class="Conditory.ProfileWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Профиль" 
+        Height="800" Width="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="White">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Боковое меню -->
+        <Border Background="#F9F7F4" BorderBrush="#E0E0E0" BorderThickness="0,0,1,0">
+            <StackPanel>
+                <TextBlock Text="Меню" FontSize="14" FontWeight="SemiBold" Foreground="#666666" Margin="15,15,0,10" Padding="5"/>
+                <Button Content="Главная" Height="40" Background="Transparent" Foreground="#666666" BorderThickness="0" Margin="10,5" Padding="15,0" Click="MainMenu_Click"/>
+                <Button Content="Каталог" Height="40" Background="Transparent" Foreground="#666666" BorderThickness="0" Margin="10,5" Padding="15,0" Click="CatalogMenu_Click"/>
+                <Button Content="Заказы" Height="40" Background="Transparent" Foreground="#666666" BorderThickness="0" Margin="10,5" Padding="15,0" Click="OrdersMenu_Click"/>
+                <Button Content="Пользователи" Height="40" Background="Transparent" Foreground="#666666" BorderThickness="0" Margin="10,5" Padding="15,0" Click="UsersMenu_Click"/>
+                <Button Content="Склад" Height="40" Background="Transparent" Foreground="#666666" BorderThickness="0" Margin="10,5" Padding="15,0" Click="StockMenu_Click"/>
+                <Button Content="Аналитика" Height="40" Background="Transparent" Foreground="#666666" BorderThickness="0" Margin="10,5" Padding="15,0" Click="AnalyticsMenu_Click"/>
+                <Button Content="Печать" Height="40" Background="Transparent" Foreground="#666666" BorderThickness="0" Margin="10,5" Padding="15,0" Click="PrintMenu_Click"/>
+                <Button Content="Настройки" Height="40" Background="Transparent" Foreground="#666666" BorderThickness="0" Margin="10,5" Padding="15,0" Click="SettingsMenu_Click"/>
+                <Button Content="Выход" Height="40" Background="Transparent" Foreground="#666666" BorderThickness="0" Margin="10,5" Padding="15,0" Click="ExitMenu_Click"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Основная область -->
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="20">
+                <!-- Верхняя панель -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,20">
+                    <Button Background="Transparent" BorderThickness="0" Padding="0" Margin="0,0,10,0" Cursor="Hand" Click="ProfileIcon_Click">
+                        <Image Source="/Resources/user_icon.png" Width="24" Height="24"/>
+                    </Button>
+                    <TextBlock Text="Фахриева М. Ф." FontSize="14" Foreground="#666666" VerticalAlignment="Center"/>
+                    <TextBlock Text="Админ" FontSize="12" Foreground="#A68B8B" Margin="5,0,15,0" VerticalAlignment="Center"/>
+                    <Button Background="Transparent" BorderThickness="0" Padding="0" Margin="0,0,15,0" Cursor="Hand" Click="NotificationIcon_Click">
+                        <Image Source="/Resources/notification_icon.png" Width="24" Height="24"/>
+                    </Button>
+                    <Button Background="Transparent" BorderThickness="0" Padding="0" Cursor="Hand" Click="SettingsIcon_Click">
+                        <Image Source="/Resources/setting_icon.png" Width="24" Height="24"/>
+                    </Button>
+                </StackPanel>
+
+                <TextBlock Text="Профиль пользователя" FontSize="24" FontWeight="Bold" Foreground="#000000" Margin="0,0,0,20"/>
+
+                <Border Background="#F9F7F4" BorderBrush="#E0E0E0" BorderThickness="1" Padding="20">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Аватарка -->
+                            <Border Grid.Column="0" Width="120" Height="120" CornerRadius="60" Margin="0,0,20,0">
+                                <Border.Background>
+                                    <ImageBrush ImageSource="/Resources/user_icon.png" Stretch="UniformToFill"/>
+                                </Border.Background>
+                            </Border>
+
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <Button Content="Изменить фото" Background="Transparent" BorderThickness="1" BorderBrush="#A68B8B" Foreground="#A68B8B" Padding="15,8" Width="120" HorizontalAlignment="Left" Click="ChangePhoto_Click"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="150"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="ФИО:" FontSize="14" Foreground="#000000" VerticalAlignment="Center"/>
+                            <Border Grid.Column="1" BorderThickness="1" BorderBrush="#D1D1D1" Background="#E9DEDE" Padding="10,5">
+                                <TextBox x:Name="FullNameBox" Text="Фахриева М. Ф." Background="Transparent" BorderThickness="0"/>
+                            </Border>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="150"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Телефон:" FontSize="14" Foreground="#000000" VerticalAlignment="Center"/>
+                            <Border Grid.Column="1" BorderThickness="1" BorderBrush="#D1D1D1" Background="#E9DEDE" Padding="10,5">
+                                <TextBox x:Name="PhoneBox" Text="+7 (999) 123-45-67" Background="Transparent" BorderThickness="0"/>
+                            </Border>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="150"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Email:" FontSize="14" Foreground="#000000" VerticalAlignment="Center"/>
+                            <Border Grid.Column="1" BorderThickness="1" BorderBrush="#D1D1D1" Background="#E9DEDE" Padding="10,5">
+                                <TextBox x:Name="EmailBox" Text="admin@mail.ru" Background="Transparent" BorderThickness="0"/>
+                            </Border>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="150"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Логин:" FontSize="14" Foreground="#000000" VerticalAlignment="Center"/>
+                            <Border Grid.Column="1" BorderThickness="1" BorderBrush="#D1D1D1" Background="#E9DEDE" Padding="10,5">
+                                <TextBox x:Name="LoginBox" Text="admin" Background="Transparent" BorderThickness="0"/>
+                            </Border>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="150"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Пароль:" FontSize="14" Foreground="#000000" VerticalAlignment="Center"/>
+                            <Border Grid.Column="1" BorderThickness="1" BorderBrush="#D1D1D1" Background="#E9DEDE" Padding="10,5">
+                                <PasswordBox x:Name="PasswordBox" Background="Transparent" PasswordChar="●" BorderThickness="0"/>
+                            </Border>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="150"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Роль:" FontSize="14" Foreground="#000000" VerticalAlignment="Center"/>
+                            <Border Grid.Column="1" BorderThickness="1" BorderBrush="#D1D1D1" Background="#E9DEDE" Padding="10,5" Width="200" HorizontalAlignment="Left">
+                                <TextBlock Text="Администратор"/>
+                            </Border>
+                        </Grid>
+
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                            <Button Content="Сохранить изменения" Background="#A68B8B" Foreground="White" FontWeight="SemiBold" BorderThickness="0" Padding="20,8" Height="40" Width="150" Margin="0,0,10,0" Click="SaveProfile_Click"/>
+                            <Button Content="Отмена" Background="#E9E2E2" Foreground="#666666" FontWeight="SemiBold" BorderThickness="0" Padding="20,8" Height="40" Width="150" Click="Cancel_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>
